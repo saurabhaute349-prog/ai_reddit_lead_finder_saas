@@ -1,0 +1,1014 @@
+RedditLeads — Product Requirements Document (PRD)
+AI-Powered Reddit Lead Intelligence SaaS
+Version 1.0
+Prepared for AI-assisted development workflows
+Source Blueprint:  
+
+1. Product Overview
+Product Name
+RedditLeads
+One-Line Summary
+An AI-powered SaaS platform that discovers high-intent customer leads from Reddit conversations in real time.
+Vision
+Help founders, agencies, freelancers, and SaaS businesses discover warm leads already discussing their pain points on Reddit, eliminating cold outreach and improving conversion rates.
+Main Use Case
+Users enter keywords like:
+
+
+“looking for CRM software”
+
+
+“alternative to HubSpot”
+
+
+“need email marketing tool”
+
+
+The system:
+
+
+Searches Reddit
+
+
+Detects buying intent using AI
+
+
+Scores leads
+
+
+Saves and organizes leads
+
+
+Generates outreach replies
+
+
+Sends recurring keyword alerts
+
+
+
+2. Problem Statement
+Existing Problems
+Traditional lead generation:
+
+
+Is cold
+
+
+Has low response rates
+
+
+Requires heavy manual research
+
+
+Produces unqualified leads
+
+
+Reddit contains:
+
+
+Real pain points
+
+
+Buying intent
+
+
+Product comparison discussions
+
+
+Urgent customer needs
+
+
+But:
+
+
+Searching manually is slow
+
+
+Signals are buried in noise
+
+
+No good AI filtering exists
+
+
+Existing tools are weak or shut down
+
+
+Solution
+RedditLeads automates:
+
+
+Reddit monitoring
+
+
+Lead extraction
+
+
+AI-based intent scoring
+
+
+Outreach preparation
+
+
+Lead organization
+
+
+
+3. Target Audience
+Primary Users
+User TypeUse CaseSaaS FoundersFind customers discussing problemsFreelancersDiscover clients needing servicesAgenciesGenerate leads at scaleConsultantsFind high-intent conversationsRecruitersDetect hiring-related discussions
+
+Secondary Users
+
+
+Course creators
+
+
+Startup operators
+
+
+Indie hackers
+
+
+App developers
+
+
+B2B sales teams
+
+
+
+4. Core Features
+FeatureDescriptionPriorityReddit SearchSearch Reddit using keywordsCriticalAI Intent ScoringAI scores lead buying intentCriticalAI Reply DraftingAI-generated outreach repliesHighSaved ListsOrganize leads into collectionsHighSearch HistoryStore all past searchesHighKeyword AlertsEmail alerts for new leadsHighCSV ExportExport leads to CSVMediumBilling & PlansSubscription managementCriticalOTP AuthenticationPasswordless loginCriticalUsage TrackingTrial and plan enforcementCritical
+
+5. User Roles & Permissions
+Guest
+Can:
+
+
+View landing page
+
+
+View pricing
+
+
+Create account
+
+
+Cannot:
+
+
+Access dashboard
+
+
+Run searches
+
+
+
+Trial User
+Can:
+
+
+10 total leads
+
+
+2 total searches
+
+
+CSV export
+
+
+Intent scoring
+
+
+Cannot:
+
+
+Alerts
+
+
+AI replies
+
+
+Advanced features
+
+
+
+Starter User
+Can:
+
+
+500 leads/month
+
+
+50 searches/month
+
+
+3 alerts
+
+
+AI replies
+
+
+
+Pro User
+Can:
+
+
+Unlimited workflows
+
+
+Team usage
+
+
+Bulk search
+
+
+Unlimited alerts
+
+
+
+Admin (Future)
+Can:
+
+
+Manage users
+
+
+View analytics
+
+
+Refund payments
+
+
+Moderate abuse
+
+
+
+6. Complete User Flow
+Acquisition Flow
+Landing Page
+→ Pricing
+→ Start Free CTA
+→ Authentication
+
+Authentication Flow
+User enters email
+→ OTP sent
+→ OTP verification
+→ User record created
+→ Welcome email sent
+→ Redirect onboarding
+
+Onboarding Flow
+Step 1:
+Business description
+Step 2:
+Target audience selection
+Step 3:
+First keyword entry
+Then:
+→ Dashboard search page
+
+Search Flow
+Search keyword
+→ Reddit API fetch
+→ AI scoring
+→ Lead cards generated
+→ Save/export/draft reply
+
+Billing Flow
+Upgrade CTA
+→ Razorpay checkout
+→ Payment verification
+→ Plan upgraded
+→ Confirmation email
+
+7. Authentication System
+Authentication Provider
+Supabase Auth
+Supported Methods
+MethodSupportedOTP Email LoginYesGoogle OAuthYesPassword LoginNo
+
+Security Requirements
+
+
+OTP expiry: 10 minutes
+
+
+Rate limit OTP requests
+
+
+Secure session cookies
+
+
+JWT validation
+
+
+Route middleware protection
+
+
+Row-level security (RLS)
+
+
+
+Redirect Rules
+RouteRule/dashboardRequires auth/onboardingRequires auth/authRedirect logged-in usersAPI routesAuth + limit checks
+
+8. Landing Page Structure
+Sections
+
+
+Navbar
+
+
+Hero
+
+
+How It Works
+
+
+Features
+
+
+Testimonials
+
+
+Pricing
+
+
+FAQ
+
+
+Final CTA
+
+
+Footer
+
+
+
+Design Direction
+Theme:
+
+
+Dark futuristic SaaS
+
+
+Reddit-inspired orange accents
+
+
+Purple secondary gradients
+
+
+Animations:
+
+
+Smooth fades
+
+
+Floating cards
+
+
+Glow effects
+
+
+Count-up stats
+
+
+
+9. Dashboard Architecture
+Sidebar Navigation
+
+
+Search
+
+
+History
+
+
+Saved Lists
+
+
+Alerts
+
+
+Billing
+
+
+Settings
+
+
+
+Topbar
+Contains:
+
+
+Page title
+
+
+Notifications
+
+
+Search modal
+
+
+User dropdown
+
+
+
+Dashboard Modules
+ModulePurposeSearchLead discoveryHistoryPast searchesListsLead organizationAlertsKeyword monitoringBillingSubscription managementSettingsUser preferences
+
+10. Database Design
+Database
+PostgreSQL via Supabase
+
+Core Tables
+TablePurposeusersUser profilesleadsLead storagesearch_historySearch trackingsearch_leadsSearch-lead mappingsaved_listsUser lead listslist_leadsList-lead relationalertsKeyword alertspaymentsBilling historyreply_draftsAI replies
+
+Relationships
+
+
+User → Many searches
+
+
+User → Many leads
+
+
+User → Many lists
+
+
+Search ↔ Leads
+
+
+Lists ↔ Leads
+
+
+
+Security
+
+
+RLS enabled on all tables
+
+
+User-scoped access only
+
+
+Cascade delete support
+
+
+
+11. API Architecture
+API Style
+REST API
+
+Main Routes
+RoutePurpose/api/reddit/searchReddit search/api/groq/scoreAI scoring/api/razorpay/create-orderCreate payment/api/razorpay/verify-paymentVerify payment/api/leads/exportCSV export
+
+Backend Logic Flow
+Search request:
+
+
+Verify session
+
+
+Check limits
+
+
+Fetch Reddit posts
+
+
+Send to AI scoring
+
+
+Save DB records
+
+
+Return leads
+
+
+
+12. Integrations Required
+IntegrationPurposeReddit APISearch RedditGroq AIIntent scoringRazorpayPaymentsResendTransactional emailSupabaseAuth + DBVercelHosting
+
+13. Payment & Billing Logic
+Payment Gateway
+Razorpay
+
+Plans
+PlanPriceTrialFreeStarter$19/moPro$49/mo
+
+Trial Rules
+
+
+10 total leads
+
+
+2 total searches
+
+
+No expiration date
+
+
+Hard paywall after limit
+
+
+
+Billing Events
+
+
+Order creation
+
+
+Signature verification
+
+
+Plan upgrade
+
+
+Usage reset
+
+
+Email confirmation
+
+
+
+14. Admin Panel Requirements (Future Phase)
+Admin Features
+
+
+User management
+
+
+Payment monitoring
+
+
+Search analytics
+
+
+Abuse detection
+
+
+API usage tracking
+
+
+Email broadcast tools
+
+
+
+15. Notifications & Email Logic
+Email Provider
+Resend
+
+Emails
+EmailTriggerWelcomeSignupTrial LowUsage thresholdTrial EndedLimit reachedPayment ConfirmedSuccessful upgradeAlert NotificationNew keyword matchesMonthly ReportScheduled summary
+
+16. Mobile Responsiveness Requirements
+Required Mobile Support
+Minimum width:
+375px
+
+Mobile Behaviors
+ComponentBehaviorSidebarSlide drawerCardsFull widthModalsFull screenNavbarHamburger menu
+
+17. UI/UX Design Rules
+UI Philosophy
+
+
+Modern SaaS
+
+
+Dark mode first
+
+
+Fast perceived performance
+
+
+Minimal friction
+
+
+
+Design Language
+Primary Color
+#FF4500
+Secondary Color
+#7C3AED
+Font
+Inter
+
+Animation Rules
+
+
+Smooth transitions
+
+
+Glow hover states
+
+
+Skeleton loaders
+
+
+Count-up stats
+
+
+
+18. Color/Typography System
+Colors
+TokenValueBackground#08080FCard#111122Primary#FF4500Secondary#7C3AEDText Primary#F8FAFC
+
+Typography
+ElementSizeH172pxH248pxBody16pxSmall14px
+
+19. Security Requirements
+Required Security Measures
+
+
+Supabase RLS
+
+
+Secure JWT handling
+
+
+Environment variable protection
+
+
+API rate limiting
+
+
+Webhook verification
+
+
+Auth middleware
+
+
+Input validation via Zod
+
+
+
+API Limits
+ActionLimitSearch requests10/minOTP resend60 secGroq requests100/min
+
+20. Edge Cases
+Authentication
+
+
+Expired OTP
+
+
+Invalid OTP
+
+
+Too many attempts
+
+
+OAuth cancellation
+
+
+
+Search
+
+
+Reddit API failure
+
+
+Empty results
+
+
+Groq timeout
+
+
+Usage limit reached
+
+
+
+Billing
+
+
+Failed payment
+
+
+Duplicate webhook
+
+
+Currency mismatch
+
+
+Refund request
+
+
+
+21. Suggested Folder Structure
+/app/components/lib/hooks/store/types/styles/public
+
+22. Recommended Tech Stack
+LayerTechnologyFrontendNext.js 14LanguageTypeScriptStylingTailwind CSSUIshadcn/uiDatabasePostgreSQLBackendSupabaseAIGroqPaymentsRazorpayEmailResendHostingVercel
+
+23. Deployment Suggestions
+Recommended Deployment
+Frontend:
+Vercel
+Database/Auth:
+Supabase
+
+Environment Management
+Use:
+
+
+.env.local
+
+
+Vercel encrypted variables
+
+
+Separate staging/prod environments
+
+
+
+24. Future Scalability Ideas
+Planned Expansion
+
+
+Chrome extension
+
+
+Slack integration
+
+
+HubSpot integration
+
+
+Team collaboration
+
+
+Multi-platform lead search
+
+
+AI auto-replies
+
+
+CRM sync
+
+
+Analytics dashboard
+
+
+
+25. Assumptions & Missing Logic
+Assumptions
+
+
+Reddit API quotas are sufficient
+
+
+Groq API cost remains low
+
+
+Team collaboration delayed until Pro phase
+
+
+CSV export adequate before CRM integrations
+
+
+
+Missing Logic To Define Later
+
+
+Team permissions
+
+
+Referral system
+
+
+Affiliate payouts
+
+
+Advanced analytics
+
+
+AI personalization memory
+
+
+SaaS metrics dashboard
+
+
+
+26. Suggested Development Phases
+Phase 1 — Foundation
+
+
+Next.js setup
+
+
+Supabase setup
+
+
+Design system
+
+
+Database schema
+
+
+
+Phase 2 — Authentication
+
+
+OTP login
+
+
+Google OAuth
+
+
+Route protection
+
+
+
+Phase 3 — Onboarding
+
+
+Wizard
+
+
+AI keyword suggestions
+
+
+
+Phase 4 — Dashboard Shell
+
+
+Sidebar
+
+
+Topbar
+
+
+Layout
+
+
+
+Phase 5 — Core Search
+
+
+Reddit API
+
+
+AI scoring
+
+
+Lead cards
+
+
+
+Phase 6 — Supporting Features
+
+
+Lists
+
+
+Alerts
+
+
+History
+
+
+
+Phase 7 — Payments
+
+
+Razorpay
+
+
+Billing page
+
+
+
+Phase 8 — Emails
+
+
+Resend integration
+
+
+Templates
+
+
+
+Phase 9 — Final QA
+
+
+Mobile testing
+
+
+Performance optimization
+
+
+Deployment
+
+
+
+27. Modular Development Order
+Recommended AI Workflow
+File 1
+overview.md
+File 2
+auth.md
+File 3
+database.md
+File 4
+search-system.md
+File 5
+dashboard.md
+File 6
+billing.md
+File 7
+landingpage.md
+File 8
+api.md
+File 9
+emails.md
+File 10
+deployment.md
+
+28. AI Coding Assistant Optimization Notes
+Best Workflow for Cursor/Lovable
+DO:
+
+
+Build module-by-module
+
+
+Maintain strict folder structure
+
+
+Use TypeScript strict mode
+
+
+Reuse shared components
+
+
+Keep server/client separation clean
+
+
+DO NOT:
+
+
+Generate entire SaaS in one prompt
+
+
+Mix frontend/backend logic randomly
+
+
+Create duplicate components
+
+
+Hardcode secrets
+
+
+
+29. Recommended Build Strategy
+Best Development Sequence
+
+
+Database
+
+
+Authentication
+
+
+Dashboard shell
+
+
+Search system
+
+
+AI scoring
+
+
+Payments
+
+
+Emails
+
+
+Final polish
+
+
+
+30. Final Product Goal
+RedditLeads should feel like:
+
+
+Modern
+
+
+Fast
+
+
+AI-native
+
+
+Founder-focused
+
+
+Premium SaaS quality
+
+
+The final UX should make users feel:
+
+“I found warm leads in minutes instead of spending hours doing cold outreach.”

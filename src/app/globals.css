@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Design tokens (PRD):
+  - Background: #08080F
+  - Card: #111122
+  - Primary: #FF4500
+  - Secondary: #7C3AED
+  - Text Primary: #F8FAFC
+  - Font: Inter (applied via next/font in layout)
+*/
+
+@layer base {
+  :root {
+    /* Use HSL channels to match shadcn conventions */
+    --background: 240 39% 5%; /* #08080F */
+    --foreground: 210 40% 98%; /* #F8FAFC */
+
+    --card: 234 33% 10%; /* #111122 */
+    --card-foreground: 210 40% 98%;
+
+    --popover: 234 33% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 16 100% 50%; /* #FF4500 */
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 262 83% 58%; /* #7C3AED */
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 234 20% 16%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 234 20% 20%;
+    --input: 234 20% 20%;
+    --ring: 262 83% 58%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark-first product: keep same tokens for now. */
+    --background: 240 39% 5%;
+    --foreground: 210 40% 98%;
+    --card: 234 33% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 234 33% 10%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 16 100% 50%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 262 83% 58%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 234 20% 16%;
+    --muted-foreground: 215 20% 70%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 234 20% 20%;
+    --input: 234 20% 20%;
+    --ring: 262 83% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-width: 375px;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: none;
+  }
+}
+

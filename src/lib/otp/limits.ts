@@ -1,0 +1,4 @@
+export const OTP_EXPIRY_MINUTES = 10
+export const OTP_RESEND_COOLDOWN_SECONDS = 60
+export const OTP_MAX_ATTEMPTS_PER_CODE = 5
+
